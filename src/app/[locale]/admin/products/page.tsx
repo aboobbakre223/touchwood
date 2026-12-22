@@ -88,6 +88,9 @@ const LOW_STOCK_THRESHOLD = 5;
 
 const categories = [
   ["computer-desks", "مكاتب وطاولات كمبيوتر"],
+  ["manager-desks", "مكاتب مديرين"],
+["employee-desks", "مكاتب موظفين"],
+["office-bookcases", "مكتبات"],
   ["chairs", "كراسي"],
   ["mesh-chairs", "كراسي شبك"],
   ["leather-chairs", "كراسي جلد"],

@@ -4,7 +4,8 @@
   height: 78px;
   background: var(--background-white);
   border-bottom: 1px solid var(--border);
-  position: relative;
+  position: sticky;
+  top: 45;
   z-index: 200;
 }
 

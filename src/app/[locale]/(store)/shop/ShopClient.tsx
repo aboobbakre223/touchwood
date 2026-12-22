@@ -14,56 +14,19 @@ import styles from "./Shop.module.css";
 const PRODUCTS_PER_PAGE = 12;
 
 const categories = [
-  {
-    value: "all",
-    ar: "كل التصنيفات",
-    en: "All Categories",
-  },
-  {
-    value: "computer-desks",
-    ar: "مكاتب وطاولات كمبيوتر",
-    en: "Computer Desks",
-  },
-  {
-    value: "chairs",
-    ar: "كراسي",
-    en: "Chairs",
-  },
-  {
-  value: "mesh-chairs",
-  ar: "كراسي شبك",
-  en: "Mesh Chairs",
-},
-{
-  value: "leather-chairs",
-  ar: "كراسي جلد",
-  en: "Leather Chairs",
-},
-  {
-    value: "office-sofas",
-    ar: "انتريهات مكتبية",
-    en: "Office Sofas",
-  },
-  {
-    value: "work-cells",
-    ar: "خلايا العمل",
-    en: "Work Cells",
-  },
-  {
-    value: "reception-counters",
-    ar: "كاونتر استقبال",
-    en: "Reception Counters",
-  },
-  {
-    value: "meeting-tables",
-    ar: "ترابيزات اجتماعات",
-    en: "Meeting Tables",
-  },
-  {
-    value: "office-accessories",
-    ar: "إكسسوارات الأثاث المكتبي",
-    en: "Office Accessories",
-  },
+  { value: "all", ar: "كل التصنيفات", en: "All Categories" },
+  { value: "computer-desks", ar: "مكاتب وطاولات كمبيوتر", en: "Computer Desks" },
+  { value: "manager-desks", ar: "مكاتب مديرين", en: "Manager Desks" },
+  { value: "employee-desks", ar: "مكاتب موظفين", en: "Employee Desks" },
+  { value: "office-bookcases", ar: "مكتبات", en: "Office Bookcases" },
+  { value: "chairs", ar: "كراسي", en: "Chairs" },
+  { value: "mesh-chairs", ar: "كراسي شبك", en: "Mesh Chairs" },
+  { value: "leather-chairs", ar: "كراسي جلد", en: "Leather Chairs" },
+  { value: "office-sofas", ar: "انتريهات مكتبية", en: "Office Sofas" },
+  { value: "work-cells", ar: "خلايا العمل", en: "Work Cells" },
+  { value: "reception-counters", ar: "كاونتر استقبال", en: "Reception Counters" },
+  { value: "meeting-tables", ar: "ترابيزات اجتماعات", en: "Meeting Tables" },
+  { value: "office-accessories", ar: "إكسسوارات الأثاث المكتبي", en: "Office Accessories" },
 ];
 
 const colorOptions = [
@@ -81,11 +44,7 @@ function getLocalizedText(
   locale: Locale,
 ) {
   if (!value) return "";
-
-  if (typeof value === "string") {
-    return value;
-  }
-
+  if (typeof value === "string") return value;
   return value[locale] || value.ar || value.en || "";
 }
 
@@ -93,8 +52,7 @@ function getProductColors(product: Product) {
   if (!Array.isArray(product.colors)) return [];
 
   return product.colors.map((color) => {
-    const colorValue =
-      color.name || color.label || color.value || "";
+    const colorValue = color.name || color.label || color.value || "";
 
     return typeof colorValue === "string"
       ? colorValue.toLowerCase()
@@ -130,26 +88,16 @@ export default function ShopClient() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  const locale: Locale =
-    params?.locale === "en" ? "en" : "ar";
-
+  const locale: Locale = params?.locale === "en" ? "en" : "ar";
   const isArabic = locale === "ar";
 
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const [search, setSearch] = useState(
-    searchParams.get("search") || "",
-  );
-
-  const [category, setCategory] = useState(
-    searchParams.get("category") || "all",
-  );
-
-  const [selectedColor, setSelectedColor] = useState(
-    searchParams.get("color") || "all",
-  );
+  const [search, setSearch] = useState(searchParams.get("search") || "");
+  const [category, setCategory] = useState(searchParams.get("category") || "all");
+  const [selectedColor, setSelectedColor] = useState(searchParams.get("color") || "all");
 
   const [minPrice, setMinPrice] = useState(0);
   const [maxPrice, setMaxPrice] = useState(100000);
@@ -158,11 +106,12 @@ export default function ShopClient() {
     Number(searchParams.get("page")) || 1,
   );
 
-  const [sortBy, setSortBy] = useState(
-    searchParams.get("sort") || "default",
-  );
+  const [sortBy, setSortBy] = useState(searchParams.get("sort") || "default");
 
-  // Keep filters synchronized with links from the navigation bars.
+  // حالة فتح وإغلاق فلاتر الهاتف
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+
+  // مزامنة الفلاتر مع روابط التنقل
   useEffect(() => {
     setSearch(searchParams.get("search") || "");
     setCategory(searchParams.get("category") || "all");
@@ -171,16 +120,14 @@ export default function ShopClient() {
     setSortBy(searchParams.get("sort") || "default");
   }, [searchParams]);
 
+  // تحميل المنتجات
   useEffect(() => {
     const loadProducts = async () => {
       try {
         setLoading(true);
         setError("");
 
-        const data = await getProducts({
-          active: true,
-        });
-
+        const data = await getProducts({ active: true });
         setProducts(getProductsArray(data));
       } catch (err) {
         console.error("Failed to load shop products:", err);
@@ -211,14 +158,12 @@ export default function ShopClient() {
     setMaxPrice(highestPrice);
   }, [highestPrice]);
 
+  // تصفية المنتجات
   const filteredProducts = useMemo(() => {
     const normalizedSearch = search.trim().toLowerCase();
 
     const filtered = products.filter((product) => {
-      const productName = getLocalizedText(
-        product.name,
-        locale,
-      ).toLowerCase();
+      const productName = getLocalizedText(product.name, locale).toLowerCase();
 
       const productCategory = String(product.category || "")
         .toLowerCase()
@@ -230,6 +175,7 @@ export default function ShopClient() {
       ).toLowerCase();
 
       const productSlug = String(product.slug || "").toLowerCase();
+
       const productSerialNumber = String(
         product.serialNumber || "",
       ).toLowerCase();
@@ -291,12 +237,26 @@ export default function ShopClient() {
           searchableProductDetails.includes(keyword),
         );
 
+      const deskCategories = [
+        "computer-desks",
+        "manager-desks",
+        "employee-desks",
+        "office-bookcases",
+      ];
+
       const matchesCategory =
         category === "all" ||
         (category === "chairs" && isChairCategory) ||
         (category === "mesh-chairs" && matchesMeshChair) ||
         (category === "leather-chairs" && matchesLeatherChair) ||
-        (!["chairs", "mesh-chairs", "leather-chairs"].includes(category) &&
+        (category === "computer-desks" &&
+          deskCategories.includes(productCategory)) ||
+        (![
+          "chairs",
+          "mesh-chairs",
+          "leather-chairs",
+          "computer-desks",
+        ].includes(category) &&
           productCategory === category.toLowerCase().trim());
 
       const productPrice = Number(product.price) || 0;
@@ -321,34 +281,41 @@ export default function ShopClient() {
       );
     });
 
-    if (sortBy === "price-low") {
-      filtered.sort((a, b) => a.price - b.price);
-    }
 
-    if (sortBy === "price-high") {
-      filtered.sort((a, b) => b.price - a.price);
-    }
+const featuredFirst = (a: Product, b: Product) => {
+  return Number(Boolean(b.featured)) - Number(Boolean(a.featured));
+};
 
-    if (sortBy === "name") {
-      filtered.sort((a, b) => {
-        const firstName = getLocalizedText(
-          a.name,
-          locale,
-        );
+if (sortBy === "price-low") {
+  filtered.sort((a, b) => {
+    return (
+      featuredFirst(a, b) ||
+      (Number(a.price) || 0) - (Number(b.price) || 0)
+    );
+  });
+} else if (sortBy === "price-high") {
+  filtered.sort((a, b) => {
+    return (
+      featuredFirst(a, b) ||
+      (Number(b.price) || 0) - (Number(a.price) || 0)
+    );
+  });
+} else if (sortBy === "name") {
+  filtered.sort((a, b) => {
+    return (
+      featuredFirst(a, b) ||
+      getLocalizedText(a.name, locale).localeCompare(
+        getLocalizedText(b.name, locale),
+        locale === "ar" ? "ar" : "en",
+      )
+    );
+  });
+} else {
+  filtered.sort(featuredFirst);
+}
 
-        const secondName = getLocalizedText(
-          b.name,
-          locale,
-        );
+return filtered;
 
-        return firstName.localeCompare(
-          secondName,
-          locale === "ar" ? "ar" : "en",
-        );
-      });
-    }
-
-    return filtered;
   }, [
     products,
     search,
@@ -362,9 +329,7 @@ export default function ShopClient() {
 
   const totalPages = Math.max(
     1,
-    Math.ceil(
-      filteredProducts.length / PRODUCTS_PER_PAGE,
-    ),
+    Math.ceil(filteredProducts.length / PRODUCTS_PER_PAGE),
   );
 
   useEffect(() => {
@@ -374,8 +339,7 @@ export default function ShopClient() {
   }, [currentPage, totalPages]);
 
   const paginatedProducts = useMemo(() => {
-    const startIndex =
-      (currentPage - 1) * PRODUCTS_PER_PAGE;
+    const startIndex = (currentPage - 1) * PRODUCTS_PER_PAGE;
 
     return filteredProducts.slice(
       startIndex,
@@ -383,37 +347,20 @@ export default function ShopClient() {
     );
   }, [filteredProducts, currentPage]);
 
-  const updateUrl = (
-    nextPage = currentPage,
-  ) => {
+  // تحديث رابط الصفحة
+  const updateUrl = (nextPage = currentPage) => {
     const query = new URLSearchParams();
 
-    if (search.trim()) {
-      query.set("search", search.trim());
-    }
-
-    if (category !== "all") {
-      query.set("category", category);
-    }
-
-    if (selectedColor !== "all") {
-      query.set("color", selectedColor);
-    }
-
-    if (sortBy !== "default") {
-      query.set("sort", sortBy);
-    }
-
-    if (nextPage > 1) {
-      query.set("page", String(nextPage));
-    }
+    if (search.trim()) query.set("search", search.trim());
+    if (category !== "all") query.set("category", category);
+    if (selectedColor !== "all") query.set("color", selectedColor);
+    if (sortBy !== "default") query.set("sort", sortBy);
+    if (nextPage > 1) query.set("page", String(nextPage));
 
     const queryString = query.toString();
 
     router.push(
-      `/${locale}/shop${
-        queryString ? `?${queryString}` : ""
-      }`,
+      `/${locale}/shop${queryString ? `?${queryString}` : ""}`,
       { scroll: false },
     );
   };
@@ -447,17 +394,9 @@ export default function ShopClient() {
     });
   };
 
-  const pageTitle = isArabic
-    ? "المتجر"
-    : "Shop";
-
-  const breadcrumbHome = isArabic
-    ? "الرئيسية"
-    : "Home";
-
-  const breadcrumbShop = isArabic
-    ? "المتجر"
-    : "Shop";
+  const pageTitle = isArabic ? "المتجر" : "Shop";
+  const breadcrumbHome = isArabic ? "الرئيسية" : "Home";
+  const breadcrumbShop = isArabic ? "المتجر" : "Shop";
 
   return (
     <main
@@ -467,11 +406,7 @@ export default function ShopClient() {
       <div className={styles.container}>
         <nav
           className={styles.breadcrumbs}
-          aria-label={
-            isArabic
-              ? "مسار التنقل"
-              : "Breadcrumb"
-          }
+          aria-label={isArabic ? "مسار التنقل" : "Breadcrumb"}
         >
           <Link prefetch={false} href={`/${locale}`}>
             {breadcrumbHome}
@@ -486,13 +421,9 @@ export default function ShopClient() {
 
         <header className={styles.pageHeader}>
           <div>
-            <span className={styles.eyebrow}>
-              Touch Wood
-            </span>
+            <span className={styles.eyebrow}>Touch Wood</span>
 
-            <h1 className={styles.title}>
-              {pageTitle}
-            </h1>
+            <h1 className={styles.title}>{pageTitle}</h1>
 
             <p className={styles.description}>
               {isArabic
@@ -508,12 +439,47 @@ export default function ShopClient() {
         </header>
 
         <section className={styles.shopLayout}>
-          <aside className={styles.filters}>
+          {/* شريط فلاتر الهاتف */}
+          <div className={styles.mobileFilterBar}>
+            <div className={styles.mobileFilterInfo}>
+              <span className={styles.mobileFilterCount}>
+                {filteredProducts.length}
+              </span>
+
+              <span>
+                {isArabic ? "منتج متاح" : "products available"}
+              </span>
+            </div>
+
+            <button
+              type="button"
+              className={styles.mobileFilterButton}
+              onClick={() => setMobileFiltersOpen((open) => !open)}
+              aria-expanded={mobileFiltersOpen}
+              aria-controls="shop-filters"
+            >
+              <FiSliders />
+
+              <span>
+                {isArabic ? "تصفية المنتجات" : "Filter Products"}
+              </span>
+
+              <span className={styles.mobileFilterChevron}>
+                {mobileFiltersOpen ? "−" : "+"}
+              </span>
+            </button>
+          </div>
+
+          {/* صندوق الفلاتر */}
+          <aside
+            id="shop-filters"
+            className={`${styles.filters} ${
+              mobileFiltersOpen ? styles.filtersOpen : ""
+            }`}
+          >
             <div className={styles.filtersHeader}>
               <h2>
-                {isArabic
-                  ? "تصفية المنتجات"
-                  : "Filter Products"}
+                {isArabic ? "تصفية المنتجات" : "Filter Products"}
               </h2>
 
               <FiSliders />
@@ -521,9 +487,7 @@ export default function ShopClient() {
 
             <div className={styles.filterGroup}>
               <label htmlFor="product-search">
-                {isArabic
-                  ? "البحث عن منتج"
-                  : "Search Products"}
+                {isArabic ? "البحث عن منتج" : "Search Products"}
               </label>
 
               <div className={styles.searchInput}>
@@ -553,9 +517,7 @@ export default function ShopClient() {
 
             <div className={styles.filterGroup}>
               <label htmlFor="category-filter">
-                {isArabic
-                  ? "التصنيف"
-                  : "Category"}
+                {isArabic ? "التصنيف" : "Category"}
               </label>
 
               <select
@@ -567,10 +529,7 @@ export default function ShopClient() {
                 }}
               >
                 {categories.map((item) => (
-                  <option
-                    key={item.value}
-                    value={item.value}
-                  >
+                  <option key={item.value} value={item.value}>
                     {isArabic ? item.ar : item.en}
                   </option>
                 ))}
@@ -579,9 +538,7 @@ export default function ShopClient() {
 
             <div className={styles.filterGroup}>
               <label htmlFor="color-filter">
-                {isArabic
-                  ? "اللون"
-                  : "Color"}
+                {isArabic ? "اللون" : "Color"}
               </label>
 
               <select
@@ -593,10 +550,7 @@ export default function ShopClient() {
                 }}
               >
                 {colorOptions.map((item) => (
-                  <option
-                    key={item.value}
-                    value={item.value}
-                  >
+                  <option key={item.value} value={item.value}>
                     {isArabic ? item.ar : item.en}
                   </option>
                 ))}
@@ -605,9 +559,7 @@ export default function ShopClient() {
 
             <div className={styles.filterGroup}>
               <label htmlFor="sort-filter">
-                {isArabic
-                  ? "ترتيب المنتجات"
-                  : "Sort Products"}
+                {isArabic ? "ترتيب المنتجات" : "Sort Products"}
               </label>
 
               <select
@@ -619,9 +571,7 @@ export default function ShopClient() {
                 }}
               >
                 <option value="default">
-                  {isArabic
-                    ? "الترتيب الافتراضي"
-                    : "Default"}
+                  {isArabic ? "الترتيب الافتراضي" : "Default"}
                 </option>
 
                 <option value="price-low">
@@ -637,9 +587,7 @@ export default function ShopClient() {
                 </option>
 
                 <option value="name">
-                  {isArabic
-                    ? "الاسم"
-                    : "Name"}
+                  {isArabic ? "الاسم" : "Name"}
                 </option>
               </select>
             </div>
@@ -647,9 +595,7 @@ export default function ShopClient() {
             <div className={styles.filterGroup}>
               <div className={styles.priceHeader}>
                 <label>
-                  {isArabic
-                    ? "نطاق السعر"
-                    : "Price Range"}
+                  {isArabic ? "نطاق السعر" : "Price Range"}
                 </label>
 
                 <span>
@@ -665,9 +611,7 @@ export default function ShopClient() {
                   max={highestPrice}
                   value={minPrice}
                   onChange={(event) => {
-                    const value = Number(
-                      event.target.value,
-                    );
+                    const value = Number(event.target.value);
 
                     if (value <= maxPrice) {
                       setMinPrice(value);
@@ -682,9 +626,7 @@ export default function ShopClient() {
                   max={highestPrice}
                   value={maxPrice}
                   onChange={(event) => {
-                    const value = Number(
-                      event.target.value,
-                    );
+                    const value = Number(event.target.value);
 
                     if (value >= minPrice) {
                       setMaxPrice(value);
@@ -703,52 +645,28 @@ export default function ShopClient() {
             <button
               type="button"
               className={styles.applyButton}
-              onClick={handleFilterChange}
+              onClick={() => {
+                handleFilterChange();
+                setMobileFiltersOpen(false);
+              }}
             >
-              {isArabic
-                ? "تطبيق الفلاتر"
-                : "Apply Filters"}
+              {isArabic ? "تطبيق الفلاتر" : "Apply Filters"}
             </button>
 
             <button
               type="button"
               className={styles.clearButton}
-              onClick={clearFilters}
+              onClick={() => {
+                clearFilters();
+                setMobileFiltersOpen(false);
+              }}
             >
-              {isArabic
-                ? "مسح جميع الفلاتر"
-                : "Clear Filters"}
+              {isArabic ? "مسح جميع الفلاتر" : "Clear Filters"}
             </button>
           </aside>
 
+          {/* المنتجات */}
           <section className={styles.productsSection}>
-            <div className={styles.mobileFilterBar}>
-              <span>
-                {isArabic
-                  ? `عرض ${filteredProducts.length} منتج`
-                  : `Showing ${filteredProducts.length} products`}
-              </span>
-
-              <button
-                type="button"
-                onClick={() => {
-                  document
-                    .querySelector(
-                      `.${styles.filters}`,
-                    )
-                    ?.classList.toggle(
-                      styles.filtersOpen,
-                    );
-                }}
-              >
-                <FiSliders />
-
-                {isArabic
-                  ? "الفلاتر"
-                  : "Filters"}
-              </button>
-            </div>
-
             {loading ? (
               <div className={styles.statusMessage}>
                 {isArabic
@@ -756,9 +674,7 @@ export default function ShopClient() {
                   : "Loading products..."}
               </div>
             ) : error ? (
-              <div className={styles.statusMessage}>
-                {error}
-              </div>
+              <div className={styles.statusMessage}>{error}</div>
             ) : paginatedProducts.length === 0 ? (
               <div className={styles.emptyState}>
                 <h2>
@@ -773,13 +689,8 @@ export default function ShopClient() {
                     : "Try changing your search or filters."}
                 </p>
 
-                <button
-                  type="button"
-                  onClick={clearFilters}
-                >
-                  {isArabic
-                    ? "عرض جميع المنتجات"
-                    : "Show All Products"}
+                <button type="button" onClick={clearFilters}>
+                  {isArabic ? "عرض جميع المنتجات" : "Show All Products"}
                 </button>
               </div>
             ) : (
@@ -797,29 +708,23 @@ export default function ShopClient() {
                   <nav
                     className={styles.pagination}
                     aria-label={
-                      isArabic
-                        ? "ترقيم الصفحات"
-                        : "Pagination"
+                      isArabic ? "ترقيم الصفحات" : "Pagination"
                     }
                   >
                     <button
                       type="button"
                       disabled={currentPage === 1}
                       onClick={() =>
-                        handlePageChange(
-                          currentPage - 1,
-                        )
+                        handlePageChange(currentPage - 1)
                       }
                       aria-label={
-                        isArabic
-                          ? "الصفحة السابقة"
-                          : "Previous page"
+                        isArabic ? "الصفحة السابقة" : "Previous page"
                       }
                     >
                       {isArabic ? (
-                      <FiChevronLeft />
+                        <FiChevronLeft />
                       ) : (
-                          <FiChevronRight />
+                        <FiChevronRight />
                       )}
                     </button>
 
@@ -835,9 +740,7 @@ export default function ShopClient() {
                             ? styles.activePage
                             : ""
                         }
-                        onClick={() =>
-                          handlePageChange(page)
-                        }
+                        onClick={() => handlePageChange(page)}
                       >
                         {page}
                       </button>
@@ -845,24 +748,18 @@ export default function ShopClient() {
 
                     <button
                       type="button"
-                      disabled={
-                        currentPage === totalPages
-                      }
+                      disabled={currentPage === totalPages}
                       onClick={() =>
-                        handlePageChange(
-                          currentPage + 1,
-                        )
+                        handlePageChange(currentPage + 1)
                       }
                       aria-label={
-                        isArabic
-                          ? "الصفحة التالية"
-                          : "Next page"
+                        isArabic ? "الصفحة التالية" : "Next page"
                       }
                     >
                       {isArabic ? (
-                       <FiChevronRight />
+                        <FiChevronRight />
                       ) : (
-                         <FiChevronLeft />
+                        <FiChevronLeft />
                       )}
                     </button>
                   </nav>

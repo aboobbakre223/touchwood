@@ -24,14 +24,14 @@ const categoryConfigs: CategoryConfig[] = [
     en: "Chairs",
   },
   {
-    slug: "office-sofas",
-    ar: "الانتريهات",
-    en: "Office Sofas",
+    slug: "work-cells",
+    ar: "خلايا العمل",
+    en: "work cells",
   },
   {
     slug: "computer-desks",
     ar: "المكاتب وطاولات الكمبيوتر",
-    en: "Computer Desks",
+    en: "Office Desks & Computer Tables",
   },
 ];
 
@@ -41,6 +41,13 @@ const chairCategories = [
   "leather-chairs",
   "bar-chairs",
   "laboratory-chairs",
+];
+
+const deskCategories = [
+  "computer-desks",
+  "manager-desks",
+  "employee-desks",
+  "office-bookcases",
 ];
 
 function normalizeProducts(response: unknown): Product[] {
@@ -82,6 +89,23 @@ function normalizeProducts(response: unknown): Product[] {
   return [];
 }
 
+function getUniqueProducts(products: Product[]): Product[] {
+  const uniqueProducts = new Map<string, Product>();
+
+  products.forEach((product, index) => {
+    const key =
+      product._id ||
+      product.slug ||
+      `product-${index}`;
+
+    if (!uniqueProducts.has(key)) {
+      uniqueProducts.set(key, product);
+    }
+  });
+
+  return Array.from(uniqueProducts.values());
+}
+
 export default function CategoryProductSections() {
   const params = useParams();
 
@@ -118,28 +142,45 @@ export default function CategoryProductSections() {
                   getProducts({
                     category: slug,
                     active: true,
+                    featured: true,
                     limit: 7,
                     page: 1,
                   }),
                 ),
               );
 
-              const allProducts = responses.flatMap(normalizeProducts);
-
-              const uniqueProducts = Array.from(
-                new Map(
-                  allProducts.map((product) => [
-                    product._id || product.slug,
-                    product,
-                  ]),
-                ).values(),
+              const allProducts = responses.flatMap(
+                normalizeProducts,
               );
 
-              products = uniqueProducts.slice(0, 7);
-            } else {
+              products = getUniqueProducts(allProducts).slice(0, 7);
+            }
+
+            else if (category.slug === "computer-desks") {
+              const responses = await Promise.all(
+                deskCategories.map((slug) =>
+                  getProducts({
+                    category: slug,
+                    active: true,
+                    featured: true,
+                    limit: 7,
+                    page: 1,
+                  }),
+                ),
+              );
+
+              const allProducts = responses.flatMap(
+                normalizeProducts,
+              );
+
+              products = getUniqueProducts(allProducts).slice(0, 7);
+            }
+
+            else {
               const response = await getProducts({
                 category: category.slug,
                 active: true,
+                featured: true,
                 limit: 7,
                 page: 1,
               });
@@ -204,7 +245,9 @@ export default function CategoryProductSections() {
   if (error) {
     return (
       <section className={styles.wrapper}>
-        <div className={styles.statusMessage}>{error}</div>
+        <div className={styles.statusMessage}>
+          {error}
+        </div>
       </section>
     );
   }

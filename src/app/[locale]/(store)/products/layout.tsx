@@ -4,6 +4,7 @@ import MobileTopNavbar from "@/components/layout/MobileTopNavbar";
 import MobileBottomNavbar from "@/components/layout/MobileBottomNavbar";
 import WhatsAppFloatingButton from "@/components/WhatsAppFloatingButton";
 import PhoneFloatingButton from "@/components/phoneicone";
+import AnnouncementBar from "@/components/AnnouncementBar/AnnouncementBar";
 export default async function ProductsLayout({
   children,
   params,
@@ -15,6 +16,7 @@ export default async function ProductsLayout({
 
   return (
     <>
+    <AnnouncementBar></AnnouncementBar>
       <Navbar />
 
       <MobileTopNavbar />

@@ -2,7 +2,7 @@
 import nextWorker from "./.open-next/worker.js";
 
 const RAILWAY_API_URL =
-  "https://touchwood-oo1l.onrender.com/api";
+  "https://touchwood-production-6392bf96.up.railway.app/api";
 
 const PRODUCTS_PATH = "/api/products";
 const REVIEWS_PATH = "/api/reviews/product/";

@@ -31,6 +31,20 @@ const categories: Record<string, Localized> = {
     ar: "مكاتب وطاولات كمبيوتر",
     en: "Computer Desks",
   },
+    "manager-desks": {
+    ar: "مكاتب مديرين",
+    en: "Manager Desks",
+  },
+
+  "employee-desks": {
+    ar: "مكاتب موظفين",
+    en: "Employee Desks",
+  },
+
+  "office-bookcases": {
+    ar: "مكتبات",
+    en: "Office Bookcases",
+  },
   chairs: {
     ar: "كراسي",
     en: "Chairs",
@@ -531,7 +545,7 @@ export default function ProductCard({
             <div className={styles.warrantyBadge}>
               <FiShield />
               <span>
-                {locale === "ar" ? "الضمان:" : "Warranty:"}{" "}
+                {locale === "ar" ? "ضمان لمدة ": "Warranty:"}{" "}
                 {warrantyText}
               </span>
             </div>

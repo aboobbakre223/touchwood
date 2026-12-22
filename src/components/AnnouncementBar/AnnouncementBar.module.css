@@ -1,0 +1,124 @@
+
+
+.announcementBar {
+  width: 100%;
+  height: 50px;
+  min-height: 50px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1002;
+  background: #c90000;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+
+.track {
+  display: flex;
+  flex: 0 0 auto;
+  width: max-content;
+  align-items: center;
+  animation: tickerRTL 45s linear infinite;
+  will-change: transform;
+}
+
+.group {
+  display: flex;
+  flex: 0 0 auto;
+  width: max-content;
+  align-items: center;
+}
+
+.message {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  gap: 16px;
+  padding: 0 30px;
+  color: #ffffff;
+  white-space: nowrap;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  color: #ffffff;
+  stroke-width: 2;
+}
+
+@keyframes tickerRTL {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(50%);
+  }
+}
+
+@keyframes tickerLTR {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.announcementBar[dir="rtl"] .track {
+  animation-name: tickerRTL;
+}
+
+.announcementBar[dir="ltr"] .track {
+  animation-name: tickerLTR;
+}
+
+@media (max-width: 767px) {
+  .announcementBar {
+    height: 45px;
+    min-height: 36px;
+  }
+
+  .track {
+    animation-duration: 38s;
+  }
+
+  .message {
+    gap: 10px;
+    padding: 0 18px;
+    font-size: 11px;
+  }
+
+  .icon {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+@media (max-width: 380px) {
+  .announcementBar {
+    height: 45px;
+    min-height: 34px;
+  }
+
+  .message {
+    gap: 8px;
+    padding: 0 14px;
+    font-size: 14px;
+  }
+
+  .icon {
+    width: 14px;
+    height: 14px;
+  }
+}

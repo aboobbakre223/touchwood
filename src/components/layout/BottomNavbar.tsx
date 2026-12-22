@@ -83,58 +83,99 @@ export default function BottomNavbar() {
     };
   }, [locale]);
 
-  const categories = [
-    {
-      label: locale === "ar" ? "مكاتب و طاولات كمبيوتر" : "Computer Tables",
-      href: `/${locale}/shop?category=computer-desks`,
-    },
-    {
-      label: locale === "ar" ? "كراسي" : "Chairs",
-      href: `/${locale}/shop?category=chairs`,
-      children: [
-        {
-          label: locale === "ar" ? "كل الكراسي" : "All Chairs",
-          href: `/${locale}/shop?category=chairs`,
-        },
-        {
-          label: locale === "ar" ? "كراسي شبك" : "Mesh Chairs",
-          href: `/${locale}/shop?category=mesh-chairs`,
-        },
-        {
-          label: locale === "ar" ? "كراسي جلد" : "Leather Chairs",
-          href: `/${locale}/shop?category=leather-chairs`,
-        },
-        {
-          label: locale === "ar" ? "كراسي بار" : "Bar Chairs",
-          href: `/${locale}/shop?category=bar-chairs`,
-        },
-        {
-          label: locale === "ar" ? "كراسي المعمل" : "Laboratory Chairs",
-          href: `/${locale}/shop?category=laboratory-chairs`,
-        },
-      ],
-    },
-    {
-      label: locale === "ar" ? "انتريهات مكتبية" : "Office Seating Sets",
-      href: `/${locale}/shop?category=office-sofas`,
-    },
-    {
-      label: locale === "ar" ? "خلايا العمل" : "Working Stations",
-      href: `/${locale}/shop?category=work-cells`,
-    },
-    {
-      label: locale === "ar" ? "كاونتر استقبال" : "Reception Desks",
-      href: `/${locale}/shop?category=reception-counters`,
-    },
-    {
-      label: locale === "ar" ? "ترابيزات اجتماعات" : "Meeting Tables",
-      href: `/${locale}/shop?category=meeting-tables`,
-    },
-    {
-      label: locale === "ar" ? "اكسسوارات الاثاث المكتبي" : "Office Furniture Accessories",
-      href: `/${locale}/shop?category=office-accessories`,
-    },
-  ];
+
+const categories = [
+  {
+    label:
+      locale === "ar"
+        ? "المكاتب والطاولات"
+        : "Desks & Tables",
+    href: `/${locale}/shop?category=computer-desks`,
+    children: [
+      {
+        label:
+          locale === "ar"
+            ? "كل المكاتب والطاولات"
+            : "All Desks & Tables",
+        href: `/${locale}/shop?category=computer-desks`,
+      },
+      {
+        label:
+          locale === "ar"
+            ? "مكاتب المديرين"
+            : "Manager Desks",
+        href: `/${locale}/shop?category=manager-desks`,
+      },
+      {
+        label:
+          locale === "ar"
+            ? "مكاتب الموظفين"
+            : "Employee Desks",
+        href: `/${locale}/shop?category=employee-desks`,
+      },
+      {
+        label:
+          locale === "ar"
+            ? "المكتبات"
+            : "Office Bookcases",
+        href: `/${locale}/shop?category=office-bookcases`,
+      },
+    ],
+  },
+  {
+    label: locale === "ar" ? "كراسي" : "Chairs",
+    href: `/${locale}/shop?category=chairs`,
+    children: [
+      {
+        label: locale === "ar" ? "كل الكراسي" : "All Chairs",
+        href: `/${locale}/shop?category=chairs`,
+      },
+      {
+        label: locale === "ar" ? "كراسي شبك" : "Mesh Chairs",
+        href: `/${locale}/shop?category=mesh-chairs`,
+      },
+      {
+        label: locale === "ar" ? "كراسي جلد" : "Leather Chairs",
+        href: `/${locale}/shop?category=leather-chairs`,
+      },
+      {
+        label: locale === "ar" ? "كراسي بار" : "Bar Chairs",
+        href: `/${locale}/shop?category=bar-chairs`,
+      },
+      {
+        label:
+          locale === "ar"
+            ? "كراسي المعمل"
+            : "Laboratory Chairs",
+        href: `/${locale}/shop?category=laboratory-chairs`,
+      },
+    ],
+  },
+  {
+    label: locale === "ar" ? "انتريهات مكتبية" : "Office Seating Sets",
+    href: `/${locale}/shop?category=office-sofas`,
+  },
+  {
+    label: locale === "ar" ? "خلايا العمل" : "Working Stations",
+    href: `/${locale}/shop?category=work-cells`,
+  },
+  {
+    label: locale === "ar" ? "كاونتر استقبال" : "Reception Desks",
+    href: `/${locale}/shop?category=reception-counters`,
+  },
+  {
+    label: locale === "ar" ? "ترابيزات اجتماعات" : "Meeting Tables",
+    href: `/${locale}/shop?category=meeting-tables`,
+  },
+  {
+    label:
+      locale === "ar"
+        ? "اكسسوارات الاثاث المكتبي"
+        : "Office Furniture Accessories",
+    href: `/${locale}/shop?category=office-accessories`,
+  },
+];
+
 
   return (
     <nav className={styles.bottomNavbar}>

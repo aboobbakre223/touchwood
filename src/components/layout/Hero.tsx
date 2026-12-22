@@ -129,7 +129,7 @@ export default function Hero() {
           allowTouchMove
           slidesPerView={3.5}
           spaceBetween={16}
-          speed={2500}
+          speed={1000}
           autoplay={{
             
             disableOnInteraction: false,

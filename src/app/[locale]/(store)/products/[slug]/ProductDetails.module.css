@@ -105,7 +105,7 @@
 
 .info h1 {
   font-size: clamp(28px, 3vw, 42px);
-  line-height: 1.25;
+  line-height: 1.50;
   margin: 0 0 15px;
 }
 
@@ -813,8 +813,8 @@
   gap: 11px;
   border: 1px solid rgba(198, 40, 40, 0.18);
   border-radius: 10px;
-  background: #fff5f4;
-  color: #c62828;
+  background:  #c62828;
+  color:white;
 }
 
 .warrantyBox > svg {
@@ -829,13 +829,41 @@
 }
 
 .warrantyBox span {
-  color: #9d4141;
+  color:white;
   font-size: 11px;
   font-weight: 600;
 }
 
 .warrantyBox strong {
-  color: #bd2525;
+  color: white;
   font-size: 14px;
   font-weight: 800;
+}@media (max-width: 767px) {
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr 48px 48px;
+    grid-template-rows: auto auto;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .quantity {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-self: start;
+  }
+
+  .cartButton {
+    grid-column: 1;
+    grid-row: 2;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .iconButton {
+    grid-row: 2;
+    width: 48px;
+    height: 48px;
+    justify-self: center;
+  }
 }

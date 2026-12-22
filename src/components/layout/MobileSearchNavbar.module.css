@@ -4,8 +4,8 @@
   height: 58px;
   padding: 8px 16px;
   background: #238a37;
-  border-bottom: 1px solid var(--border);
-  position: relative;
+  position: sticky;
+  top: 120;
   z-index: 190;
 }
 

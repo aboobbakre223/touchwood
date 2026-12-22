@@ -359,13 +359,26 @@
     font-size: 9px;
   }
 
-  .productName {
-    height: 39px;
-    margin-top: 6px;
-    font-size: 15px;
-    line-height: 1.7;  white-space: nowrap;
 
-  }
+.productName {
+  display: -webkit-box;
+  width: 100%;
+  height: auto;
+  min-height: 44px;
+  max-height: 44px;
+  margin-top: 6px;
+  overflow: hidden;
+
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.8;
+
+  white-space: normal;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  text-overflow: ellipsis;
+}
+
 
   .rating {
     margin-top: 5px;
@@ -560,8 +573,8 @@
   gap: 6px;
   border: 1px solid rgba(198, 40, 40, 0.16);
   border-radius: 6px;
-  background: #fff4f3;
-  color: #c62828;
+  background:  #c62828;
+  color:white;
   font-size: 10px;
   font-weight: 700;
   line-height: 1.5;
@@ -573,23 +586,7 @@
   height: 14px;
   stroke-width: 2;
 }
-.warrantyBadge {
-  width: fit-content;
-  max-width: 100%;
-  min-height: 29px;
-  margin-top: 8px;
-  padding: 5px 9px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  border: 1px solid rgba(198, 40, 40, 0.16);
-  border-radius: 6px;
-  background: #fff4f3;
-  color: #c62828;
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 1.5;
-}
+
 
 .warrantyBadge svg {
   flex: 0 0 auto;

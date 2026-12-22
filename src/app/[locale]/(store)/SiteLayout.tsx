@@ -10,6 +10,7 @@ import MobileSearchNavbar from "@/components/layout/MobileSearchNavbar";
 import MobileBottomNavbar from "@/components/layout/MobileBottomNavbar";
 import Hero from "@/components/layout/Hero";
 import FeaturedProducts from "@/components/products/FeaturedProducts";
+import AnnouncementBar from "@/components/AnnouncementBar/AnnouncementBar";
 
 export default function SiteLayout({
   children,
@@ -30,6 +31,7 @@ export default function SiteLayout({
 
   return (
     <>
+    <AnnouncementBar></AnnouncementBar>
       <Navbar />
 
       <MobileTopNavbar />

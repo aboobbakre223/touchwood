@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -18,154 +19,126 @@ export default function MobileTopNavbar() {
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [chairsOpen, setChairsOpen] = useState(false);
+  const [desksOpen, setDesksOpen] = useState(false);
   const [accountHref, setAccountHref] = useState("/ar/login");
 
-  const segments = pathname
-    .split("/")
-    .filter(Boolean);
+  const segments = pathname.split("/").filter(Boolean);
 
-  const locale =
-    segments[0] === "en" ? "en" : "ar";
+  const locale = segments[0] === "en" ? "en" : "ar";
 
-  const otherLocale =
-    locale === "ar" ? "en" : "ar";
+  const otherLocale = locale === "ar" ? "en" : "ar";
 
   const currentPath =
     segments.length > 1
       ? `/${segments.slice(1).join("/")}`
       : "";
 
-  const languageHref =
-    `/${otherLocale}${currentPath}`;
+  const languageHref = `/${otherLocale}${currentPath}`;
 
   useEffect(() => {
     const updateAccountHref = () => {
-      const token =
-        localStorage.getItem("token");
+      const token = localStorage.getItem("token");
+      const storedUser = localStorage.getItem("user");
 
-      const storedUser =
-        localStorage.getItem("user");
-
-      // المستخدم غير مسجل الدخول
       if (!token || !storedUser) {
-        setAccountHref(
-          `/${locale}/login`
-        );
-
+        setAccountHref(`/${locale}/login`);
         return;
       }
 
       try {
-        const user =
-          JSON.parse(storedUser);
+        const user = JSON.parse(storedUser);
 
-        // Admin
         if (user?.role === "admin") {
-          setAccountHref(
-            `/${locale}/admin`
-          );
-
+          setAccountHref(`/${locale}/admin`);
           return;
         }
 
-        // مستخدم عادي
-        setAccountHref(
-          `/${locale}/account`
-        );
+        setAccountHref(`/${locale}/account`);
       } catch {
-        // بيانات المستخدم غير صالحة
         localStorage.removeItem("token");
         localStorage.removeItem("user");
 
-        setAccountHref(
-          `/${locale}/login`
-        );
+        setAccountHref(`/${locale}/login`);
       }
     };
 
     updateAccountHref();
 
-    window.addEventListener(
-      "storage",
-      updateAccountHref
-    );
-
-    window.addEventListener(
-      "touchwood-auth-change",
-      updateAccountHref
-    );
+    window.addEventListener("storage", updateAccountHref);
+    window.addEventListener("touchwood-auth-change", updateAccountHref);
 
     return () => {
-      window.removeEventListener(
-        "storage",
-        updateAccountHref
-      );
-
-      window.removeEventListener(
-        "touchwood-auth-change",
-        updateAccountHref
-      );
+      window.removeEventListener("storage", updateAccountHref);
+      window.removeEventListener("touchwood-auth-change", updateAccountHref);
     };
   }, [locale]);
 
   const closeMenu = () => {
     setMenuOpen(false);
     setChairsOpen(false);
+    setDesksOpen(false);
   };
 
   const categories = [
     {
       label:
         locale === "ar"
-          ? "مكاتب و طاولات كمبيوتر"
-          : "Computer Tables",
-      href:
-        `/${locale}/shop?category=computer-desks`,
-    },
-
-    {
-      label:
-        locale === "ar"
-          ? "كراسي"
-          : "Chairs",
-      href:
-        `/${locale}/shop?category=chairs`,
-
+          ? "مكاتب وطاولات الكمبيوتر"
+          : "Desks & Computer Tables",
+      href: `/${locale}/shop?category=computer-desks`,
+      type: "desks",
       children: [
         {
           label:
             locale === "ar"
-              ? "كراسي شبك"
-              : "Mesh Chairs",
-          href:
-            `/${locale}/shop?category=mesh-chairs`,
+              ? "جميع المكاتب والطاولات"
+              : "All Desks & Tables",
+          href: `/${locale}/shop?category=computer-desks`,
         },
-
         {
           label:
             locale === "ar"
-              ? "كراسي جلد"
-              : "Leather Chairs",
-          href:
-            `/${locale}/shop?category=leather-chairs`,
+              ? "مكاتب المديرين"
+              : "Manager Desks",
+          href: `/${locale}/shop?category=manager-desks`,
         },
-
         {
           label:
             locale === "ar"
-              ? "كراسي بار"
-              : "Bar Chairs",
-          href:
-            `/${locale}/shop?category=bar-chairs`,
+              ? "مكاتب الموظفين"
+              : "Employee Desks",
+          href: `/${locale}/shop?category=employee-desks`,
         },
-
         {
           label:
             locale === "ar"
-              ? "كراسي المعمل"
-              : "Laboratory Chairs",
-          href:
-            `/${locale}/shop?category=laboratory-chairs`,
+              ? "المكتبات"
+              : "Office Bookcases",
+          href: `/${locale}/shop?category=office-bookcases`,
+        },
+      ],
+    },
+
+    {
+      label: locale === "ar" ? "كراسي" : "Chairs",
+      href: `/${locale}/shop?category=chairs`,
+      type: "chairs",
+      children: [
+        {
+          label: locale === "ar" ? "كراسي شبك" : "Mesh Chairs",
+          href: `/${locale}/shop?category=mesh-chairs`,
+        },
+        {
+          label: locale === "ar" ? "كراسي جلد" : "Leather Chairs",
+          href: `/${locale}/shop?category=leather-chairs`,
+        },
+        {
+          label: locale === "ar" ? "كراسي بار" : "Bar Chairs",
+          href: `/${locale}/shop?category=bar-chairs`,
+        },
+        {
+          label: locale === "ar" ? "كراسي المعمل" : "Laboratory Chairs",
+          href: `/${locale}/shop?category=laboratory-chairs`,
         },
       ],
     },
@@ -175,8 +148,7 @@ export default function MobileTopNavbar() {
         locale === "ar"
           ? "انتريهات مكتبية"
           : "Office Seating Sets",
-      href:
-        `/${locale}/shop?category=office-sofas`,
+      href: `/${locale}/shop?category=office-sofas`,
     },
 
     {
@@ -184,8 +156,7 @@ export default function MobileTopNavbar() {
         locale === "ar"
           ? "خلايا العمل"
           : "Working Stations",
-      href:
-        `/${locale}/shop?category=work-cells`,
+      href: `/${locale}/shop?category=work-cells`,
     },
 
     {
@@ -193,8 +164,7 @@ export default function MobileTopNavbar() {
         locale === "ar"
           ? "كاونتر استقبال"
           : "Reception Desks",
-      href:
-        `/${locale}/shop?category=reception-counters`,
+      href: `/${locale}/shop?category=reception-counters`,
     },
 
     {
@@ -202,8 +172,7 @@ export default function MobileTopNavbar() {
         locale === "ar"
           ? "ترابيزات اجتماعات"
           : "Meeting Tables",
-      href:
-        `/${locale}/shop?category=meeting-tables`,
+      href: `/${locale}/shop?category=meeting-tables`,
     },
 
     {
@@ -211,28 +180,21 @@ export default function MobileTopNavbar() {
         locale === "ar"
           ? "اكسسوارات الاثاث المكتبي"
           : "Office Furniture Accessories",
-      href:
-        `/${locale}/shop?category=office-accessories`,
+      href: `/${locale}/shop?category=office-accessories`,
     },
   ];
 
   return (
     <>
-      <header
-        className={styles.mobileNavbar}
-      >
+      <header className={styles.mobileNavbar}>
         <div className={styles.topBar}>
           {/* Menu button */}
           <button
             type="button"
             className={styles.menuButton}
-            onClick={() =>
-              setMenuOpen(true)
-            }
+            onClick={() => setMenuOpen(true)}
             aria-label={
-              locale === "ar"
-                ? "فتح القائمة"
-                : "Open menu"
+              locale === "ar" ? "فتح القائمة" : "Open menu"
             }
           >
             <FiMenu />
@@ -244,29 +206,21 @@ export default function MobileTopNavbar() {
             className={styles.logo}
             onClick={(event) => {
               event.preventDefault();
-
               closeMenu();
-
-              window.location.assign(
-                `/${locale}`
-              );
+              window.location.assign(`/${locale}`);
             }}
           >
             <Image
               src="/logo/logo.jpeg"
               alt={
-                locale === "ar"
-                  ? "تاتش وود"
-                  : "Touch Wood"
+                locale === "ar" ? "تاتش وود" : "Touch Wood"
               }
               width={180}
               height={68}
               priority
             />
 
-            <span
-              className={styles.companyName}
-            >
+            <span className={styles.companyName}>
               {locale === "ar"
                 ? "تاتش وود للأثاث المكتبي"
                 : "Touch Wood Furniture"}
@@ -274,13 +228,12 @@ export default function MobileTopNavbar() {
           </a>
 
           {/* Account button */}
-          <Link prefetch={false}
+          <Link
+            prefetch={false}
             href={accountHref}
             className={styles.userButton}
             aria-label={
-              locale === "ar"
-                ? "الحساب"
-                : "Account"
+              locale === "ar" ? "الحساب" : "Account"
             }
           >
             <FiUser />
@@ -296,68 +249,49 @@ export default function MobileTopNavbar() {
             className={styles.overlay}
             onClick={closeMenu}
             aria-label={
-              locale === "ar"
-                ? "إغلاق القائمة"
-                : "Close menu"
+              locale === "ar" ? "إغلاق القائمة" : "Close menu"
             }
           />
 
-          <aside
-            className={styles.sideMenu}
-          >
-            <div
-              className={styles.menuHeader}
-            >
+          <aside className={styles.sideMenu}>
+            <div className={styles.menuHeader}>
               <span>
-                {locale === "ar"
-                  ? "التصنيفات"
-                  : "Categories"}
+                {locale === "ar" ? "التصنيفات" : "Categories"}
               </span>
 
               <button
                 type="button"
-                className={
-                  styles.closeButton
-                }
+                className={styles.closeButton}
                 onClick={closeMenu}
                 aria-label={
-                  locale === "ar"
-                    ? "إغلاق"
-                    : "Close"
+                  locale === "ar" ? "إغلاق" : "Close"
                 }
               >
                 <FiX />
               </button>
             </div>
 
-            <div
-              className={styles.menuContent}
-            >
-              {categories.map(
-                (category) => (
+            <div className={styles.menuContent}>
+              {categories.map((category) => {
+                const isDesks = category.type === "desks";
+                const isChairs = category.type === "chairs";
+
+                const isOpen = isDesks
+                  ? desksOpen
+                  : chairsOpen;
+
+                return (
                   <div
                     key={category.label}
-                    className={
-                      styles.menuItem
-                    }
+                    className={styles.menuItem}
                   >
                     {category.children ? (
                       <>
-                        <div
-                          className={
-                            styles.categoryWithChildren
-                          }
-                        >
+                        <div className={styles.categoryWithChildren}>
                           <a
-                            href={
-                              category.href
-                            }
-                            className={
-                              styles.menuLink
-                            }
-                            onClick={
-                              closeMenu
-                            }
+                            href={category.href}
+                            className={styles.menuLink}
+                            onClick={closeMenu}
                           >
                             {category.label}
                           </a>
@@ -365,23 +299,24 @@ export default function MobileTopNavbar() {
                           <button
                             type="button"
                             className={`${styles.categoryToggle} ${
-                              chairsOpen
+                              isOpen
                                 ? styles.categoryToggleOpen
                                 : ""
                             }`}
-                            onClick={() =>
-                              setChairsOpen(
-                                (
-                                  current
-                                ) =>
-                                  !current
-                              )
-                            }
+                            onClick={() => {
+                              if (isDesks) {
+                                setDesksOpen((current) => !current);
+                                setChairsOpen(false);
+                              } else if (isChairs) {
+                                setChairsOpen((current) => !current);
+                                setDesksOpen(false);
+                              }
+                            }}
+                            aria-expanded={isOpen}
                             aria-label={
-                              locale ===
-                              "ar"
-                                ? "عرض أنواع الكراسي"
-                                : "Show chair types"
+                              locale === "ar"
+                                ? `عرض تصنيفات ${category.label}`
+                                : `Show ${category.label} categories`
                             }
                           >
                             <FiChevronDown />
@@ -390,55 +325,33 @@ export default function MobileTopNavbar() {
 
                         <div
                           className={`${styles.subMenu} ${
-                            chairsOpen
-                              ? styles.subMenuOpen
-                              : ""
+                            isOpen ? styles.subMenuOpen : ""
                           }`}
                         >
-                          {category.children.map(
-                            (
-                              child
-                            ) => (
-                              <a
-                                key={
-                                  child.label
-                                }
-                                href={
-                                  child.href
-                                }
-                                className={
-                                  styles.subMenuLink
-                                }
-                                onClick={
-                                  closeMenu
-                                }
-                              >
-                                {
-                                  child.label
-                                }
-                              </a>
-                            )
-                          )}
+                          {category.children.map((child) => (
+                            <a
+                              key={child.label}
+                              href={child.href}
+                              className={styles.subMenuLink}
+                              onClick={closeMenu}
+                            >
+                              {child.label}
+                            </a>
+                          ))}
                         </div>
                       </>
                     ) : (
                       <a
-                        href={
-                          category.href
-                        }
-                        className={
-                          styles.menuLink
-                        }
-                        onClick={
-                          closeMenu
-                        }
+                        href={category.href}
+                        className={styles.menuLink}
+                        onClick={closeMenu}
                       >
                         {category.label}
                       </a>
                     )}
                   </div>
-                )
-              )}
+                );
+              })}
             </div>
           </aside>
         </div>

@@ -9,6 +9,18 @@ export const categoryTranslations: Record<
     ar: "مكاتب كمبيوتر",
     en: "Computer Desks",
   },
+  "manager-desks": {
+  ar: "مكاتب مديرين",
+  en: "Manager Desks",
+},
+"employee-desks": {
+  ar: "مكاتب موظفين",
+  en: "Employee Desks",
+},
+"office-bookcases": {
+  ar: "مكتبات",
+  en: "Office Bookcases",
+},
 
   "office-chairs": {
     ar: "كراسي مكتبية",

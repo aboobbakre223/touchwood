@@ -897,7 +897,7 @@ setReviews([
 
     <div>
       <span>
-        {t(locale, "مدة الضمان", "Warranty Duration")}
+        {t(locale, "ضمان لمدة", "Warranty Duration")}
       </span>
 
       <strong>
@@ -1156,12 +1156,12 @@ setReviews([
             <div
               className={styles.delivery}
             >
-              <Truck size={20} />
+              <Truck size={60} />
 
               {t(
                 locale,
-                "شحن لجميع انحاء مصر بتكلفة 250 جنيه تدفع مقدما مع اتاحة المعاينة و يصل المنتج في نفس اليوم في القاهرة و الجيزة و في خلال من 3 ل5 ايام في باقي المحافظات ",
-                "Shipping is available throughout Egypt for a fee of 250 EGP, payable in advance. You may inspect the product upon delivery. In Cairo and Giza, the product arrives on the same day, while for other governorates, delivery takes 3 to 5 days.",
+"الشحن متاح لجميع انحاء الجمهورية الى باب البيت تختلف تكلفة الشحن حسب نوع المنتج و المحافظة و تفاصيل العنوان",
+                "Shipping is available throughout the country, with delivery directly to your doorstep. Shipping costs vary based on the type of product, the governorate, and specific address details.",
               )}
             </div>
           </div>
