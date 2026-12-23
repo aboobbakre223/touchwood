@@ -1239,7 +1239,7 @@ export const createAdminOrder =
         products,
         shippingAddress,
         paymentMethod,
-        shipping = 250,
+        shipping = 0,
         discount = 0,
         status = "Pending",
       } = req.body;

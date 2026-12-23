@@ -3,7 +3,7 @@ import Product from "../models/Product.js";
 import Order from "../models/Orders.js";
 import createNotification from "../utils/createNotification.js";
 
-const SHIPPING_COST = 250;
+const SHIPPING_COST = 0;
 
 const PAYMENT_METHODS = [
   "Cash On Delivery",

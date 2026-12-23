@@ -22,7 +22,7 @@ import {
 
 import styles from "./CheckoutPage.module.css";
 
-const SHIPPING_COST = 250;
+const SHIPPING_COST = 0;
 
 function getProductName(
   item: CartItem,
@@ -1237,23 +1237,21 @@ export default function CheckoutPage() {
                 </strong>
               </div>
 
-              <div>
-                <span>
-                  {isArabic
-                    ? "الشحن"
-                    : "Shipping"}
-                </span>
-
-                <strong>
-                  {formatPrice(
-                    SHIPPING_COST,
-                    locale
-                  )}{" "}
-                  {isArabic
-                    ? "ج.م"
-                    : "EGP"}
-                </strong>
-              </div>
+            <div
+  style={{
+    fontSize: "14px",
+    lineHeight: "1.7",
+    color: "#166534",
+    fontWeight: 600,
+    whiteSpace: "normal",
+  }}
+>
+  <span>
+    {isArabic
+      ? "تكلفة الشحن بتتحدد على الواتساب حسب المكان"
+      : "Shipping costs are confirmed via WhatsApp based on your location."}
+  </span>
+</div>
             </div>
 
             <div

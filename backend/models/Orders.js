@@ -114,7 +114,7 @@ const ordersSchema = new Schema(
       type: Number,
       required: true,
       min: 0,
-      default: 250,
+      default: 0,
     },
 
     discount: {

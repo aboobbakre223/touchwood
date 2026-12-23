@@ -14,7 +14,7 @@ import {
   type CartItem,
 } from "@/lib/localStore";
 
-const SHIPPING_COST = 250;
+const SHIPPING_COST = 0;
 
 function getProductName(item: CartItem, locale: string) {
   const name = item.product?.name;
@@ -500,17 +500,23 @@ export default function CartPage() {
                     </strong>
                   </div>
 
-                  <div className={styles.summaryRow}>
-                    <span>
-                      {isArabic
-                        ? "مصاريف الشحن"
-                        : "Shipping"}
-                    </span>
+                <div
+  className={styles.summaryRow}
+  style={{
+    fontSize: "14px",
+    lineHeight: "1.7",
+    color: "#166534",
+    fontWeight: 600,
+    whiteSpace: "normal",
+  }}
+>
+  <span>
+    {isArabic
+      ? "تكلفة الشحن بتتحدد على الواتساب حسب المكان"
+      : "Shipping costs are confirmed via WhatsApp based on your location."}
+  </span>
+</div>
 
-                    <strong>
-                      {formatPrice(SHIPPING_COST)} جنيه
-                    </strong>
-                  </div>
                 </div>
 
                 <div className={styles.summaryDivider} />

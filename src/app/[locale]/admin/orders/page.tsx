@@ -288,7 +288,7 @@ const getInitialForm = (): {
       quantity: "1",
     },
   ],
-  shipping: "250",
+  shipping: "0",
   discount: "0",
   paymentMethod: "Cash On Delivery",
   status: "Pending",

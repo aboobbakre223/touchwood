@@ -1,6 +1,6 @@
 
 const API_URL =
-  "https://touchwood1-production.up.railway.app/api";
+  "https://touchwood-production-6392bf96.up.railway.app/api";
 const PRODUCT_REVIEWS_API_URL =
   typeof window === "undefined"
     ? API_URL

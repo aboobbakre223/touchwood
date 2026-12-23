@@ -12,7 +12,6 @@ import "swiper/css/pagination";
 import "./SecondHero.css";
 
 const heroImages = [
-  "https://images.touchwoodfurniture.online/products/gallery/1ffdb85c-0e18-4eea-be56-d3fb32fb9176.jpg",
   "https://images.touchwoodfurniture.online/products/gallery/40041854-1a5e-4aba-846a-f8ed10c18743.jpg",
   "https://images.touchwoodfurniture.online/products/gallery/0e4e1dfa-fe46-478b-b8d4-09fae3b87ca1.jpg",
 ];
